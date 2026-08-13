@@ -316,7 +316,7 @@ _fail0:
 
 C3D_RenderTarget* C3D_RenderTargetCreateFromTex(C3D_Tex* tex, GPU_TEXFACE face, int level, C3D_DEPTHTYPE depthFmt)
 {
-	if (!addrIsVRAM(tex->data)) return NULL; // Render targets must be in VRAM
+	if (!addrIsVRAM(C3Di_TexIs2D(tex) ? tex->data : tex->cube->data[face])) return NULL; // Render targets must be in VRAM
 	C3D_RenderTarget* target = C3Di_RenderTargetNew();
 	if (!target) return NULL;
 
