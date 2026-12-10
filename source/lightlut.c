@@ -64,6 +64,7 @@ void LightLutDA_Create(C3D_LightLutDA* lut, C3D_LightLutFuncDA func, float from,
 	{
 		float x   = from + range*i/256.0f;
 		float val = func(x, arg0, arg1);
+		val = val > 1 ? 1 : val < 0 ? 0 : val;
 		if (i < 256)
 			data[i] = val;
 		if (i > 0)
