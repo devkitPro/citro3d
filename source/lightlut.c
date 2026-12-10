@@ -41,6 +41,7 @@ void LightLut_FromFunc(C3D_LightLut* lut, C3D_LightLutFunc func, float param, bo
 	{
 		float x   = (float)i/max;
 		float val = func(x, param);
+		val = val > 1 ? 1 : val < 0 ? 0 : val;
 		int   idx = negative ? (i & 0xFF) : i;
 		if (i < max)
 			data[idx] = val;
