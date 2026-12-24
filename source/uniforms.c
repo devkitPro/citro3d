@@ -73,7 +73,7 @@ void C3D_UpdateUniforms(GPU_SHADER_TYPE type)
 
 		GPUCMD_AddWrite(GPUREG_VSH_INTUNIFORM_I0+offset+i, C3D_IVUnif[type][i]);
 		C3D_IVUnifDirty[type][i] = false;
-		C3Di_IVUnifEverDirty[type][i] = false;
+		C3Di_IVUnifEverDirty[type][i] = true;
 	}
 
 	// Update bool uniforms
